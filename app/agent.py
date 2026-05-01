@@ -14,14 +14,16 @@ OPEN_ROUTER_URL = os.getenv("OPEN_ROUTER_URL", "https://openrouter.ai/api/v1")
 
 agent = None
 
+print(f"Using OpenRouter API Key: {OPENROUTER_API_KEY[:4]}")
+print(f"Using Open Url API Key: {OPEN_ROUTER_URL[-4:]}")
 
 async def init_agent():
     global agent
 
     llm = ChatOpenAI(
-        model="gpt-4o-mini",
+        model="openai/gpt-4o-mini",
         api_key=OPENROUTER_API_KEY, # type: ignore
-        base_url=OPEN_ROUTER_URL 
+        base_url="https://openrouter.ai/api/v1" 
     )
 
     tools = await get_tools()

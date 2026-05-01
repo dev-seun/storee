@@ -2,15 +2,9 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 
 client = MultiServerMCPClient({
     "orders": {
-        "url": "https://mpc-server-pq34.onrender.com/sse",
-        "transport": "sse",
+        "url": "https://order-mcp-74afyau24q-uc.a.run.app/mcp",
+        "transport": "streamable_http",
     }
-#    "shop": {
-#         "command": "uv",
-#         "args": ["run", "main.py"],
-#         "cwd": "/Users/apple/Documents/CleanUp/Github/LLM_ENG/final_projecet/server/weather",
-#         "transport": "stdio",
-#     }
 })
 
 
